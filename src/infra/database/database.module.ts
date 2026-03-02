@@ -2,7 +2,11 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { DATABASE_CONFIG } from '@/config/database';
 import { UsersRepository } from '@/domain/repositories/users.repository';
-import { TypeOrmUsersRepository } from './typeorm/repositories/cms-users-repository';
+import { TypeOrmUsersRepository } from './typeorm/repositories/users-repository';
+import { EnvironmentsRepository } from '@/domain/repositories/environments.repository';
+import { TypeOrmEnvironmentsRepository } from './typeorm/repositories/environments-repository';
+import { ProductsRepository } from '@/domain/repositories/products.repository';
+import { TypeOrmProductsRepository } from './typeorm/repositories/products-repository';
 
 @Module({
   imports: [
@@ -26,7 +30,15 @@ import { TypeOrmUsersRepository } from './typeorm/repositories/cms-users-reposit
       provide: UsersRepository,
       useClass: TypeOrmUsersRepository,
     },
+    {
+      provide: EnvironmentsRepository,
+      useClass: TypeOrmEnvironmentsRepository,
+    },
+    {
+      provide: ProductsRepository,
+      useClass: TypeOrmProductsRepository,
+    },
   ],
-  exports: [UsersRepository],
+  exports: [UsersRepository, EnvironmentsRepository, ProductsRepository],
 })
 export class DatabaseModule {}

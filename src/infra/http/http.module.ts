@@ -7,6 +7,8 @@ import { ServicesModule } from './services/services.module';
 import { DatabaseModule } from '../database/database.module';
 import { HealthController } from './controllers/health/health.controller';
 import { AuthController } from './controllers/auth/auth.controller';
+import { EnvironmentsController } from './controllers/environments/environments.controller';
+import { ProductsController } from './controllers/products/products.controller';
 
 @Module({
   imports: [
@@ -15,7 +17,12 @@ import { AuthController } from './controllers/auth/auth.controller';
     ServicesModule,
     UseCaseModule,
   ],
-  controllers: [HealthController, AuthController],
+  controllers: [
+    HealthController,
+    AuthController,
+    EnvironmentsController,
+    ProductsController,
+  ],
   providers: [],
   exports: [],
 })
