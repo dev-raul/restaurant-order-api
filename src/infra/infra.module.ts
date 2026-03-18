@@ -5,9 +5,10 @@ import { DatabaseModule } from './database/database.module';
 import { LoggerModule } from './logger/logger.module';
 import { HttpModule } from './http/http.module';
 import { AuthGuard } from './auth/auth.guard';
+import { QueueModule } from './queue/queue.module';
 
 @Module({
-  imports: [DatabaseModule, LoggerModule, HttpModule],
+  imports: [DatabaseModule, LoggerModule, HttpModule, QueueModule],
   providers: [
     {
       provide: APP_GUARD,

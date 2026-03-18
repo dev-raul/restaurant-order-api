@@ -1,9 +1,9 @@
 import { MigrationInterface, QueryRunner, Table, DataSource } from 'typeorm';
-export class CreateCMSUsersTable1663684850459 implements MigrationInterface {
+export class CreateUsersTable1663684850459 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.createTable(
       new Table({
-        name: 'cms_users',
+        name: 'users',
         columns: [
           {
             name: 'id',
@@ -52,6 +52,6 @@ export class CreateCMSUsersTable1663684850459 implements MigrationInterface {
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.dropTable('cms_users');
+    await queryRunner.dropTable('users');
   }
 }

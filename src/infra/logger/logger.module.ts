@@ -71,11 +71,13 @@ const statusText: Record<string, string> = {
         name: `${process.env.APP_NAME || 'backend'}-logger`,
         level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',
         customLogLevel: (res: IncomingMessage, _, err: Error) => {
-          const statusCode = res.statusCode || 500;
-          if (statusCode >= 400 && statusCode < 500) {
-            return 'warn';
-          } else if (statusCode >= 500 || err) {
-            return 'error';
+          const statusCode = res?.statusCode;
+          if (statusCode) {
+            if (statusCode >= 400 && statusCode < 500) {
+              return 'warn';
+            } else if (statusCode >= 500 || err) {
+              return 'error';
+            }
           }
 
           return 'silent';

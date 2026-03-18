@@ -7,6 +7,10 @@ import { EnvironmentsRepository } from '@/domain/repositories/environments.repos
 import { TypeOrmEnvironmentsRepository } from './typeorm/repositories/environments-repository';
 import { ProductsRepository } from '@/domain/repositories/products.repository';
 import { TypeOrmProductsRepository } from './typeorm/repositories/products-repository';
+import { OrdersRepository } from '@/domain/repositories/orders.repository';
+import { TypeOrmOrdersRepository } from './typeorm/repositories/orders-repository';
+import { DailySequencesRepository } from '@/domain/repositories/daily-sequences.repository';
+import { TypeOrmDailySequencesRepository } from './typeorm/repositories/daily-sequences-repository';
 
 @Module({
   imports: [
@@ -38,7 +42,21 @@ import { TypeOrmProductsRepository } from './typeorm/repositories/products-repos
       provide: ProductsRepository,
       useClass: TypeOrmProductsRepository,
     },
+    {
+      provide: OrdersRepository,
+      useClass: TypeOrmOrdersRepository,
+    },
+    {
+      provide: DailySequencesRepository,
+      useClass: TypeOrmDailySequencesRepository,
+    },
   ],
-  exports: [UsersRepository, EnvironmentsRepository, ProductsRepository],
+  exports: [
+    UsersRepository,
+    EnvironmentsRepository,
+    ProductsRepository,
+    OrdersRepository,
+    DailySequencesRepository,
+  ],
 })
 export class DatabaseModule {}
